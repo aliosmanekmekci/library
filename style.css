@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f5f5f5;
   color: #333;
   line-height: 1.6;
@@ -199,8 +199,8 @@ dialog h2 {
   color: #555;
 }
 
-.form-group input[type="text"],
-.form-group input[type="number"] {
+.form-group input[type='text'],
+.form-group input[type='number'] {
   width: 100%;
   padding: 0.8rem;
   border: 1px solid #ddd;
@@ -226,7 +226,7 @@ dialog h2 {
   cursor: pointer;
 }
 
-.read-status input[type="checkbox"] {
+.read-status input[type='checkbox'] {
   width: 18px;
   height: 18px;
   cursor: pointer;

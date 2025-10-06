@@ -188,6 +188,52 @@ const newBookBtn = document.getElementById('newBookBtn');
 const bookForm = document.getElementById('bookForm');
 const cancelBtn = document.getElementById('cancelBtn');
 
+// Form elements for validation
+const titleInput = document.querySelector('#title');
+const authorInput = document.querySelector('#author');
+const pagesInput = document.querySelector('#pages');
+
+function validateFormFields() {
+  let firstInvalidElement = null;
+
+  // Clear previous custom messages
+  titleInput.setCustomValidity('');
+  authorInput.setCustomValidity('');
+  pagesInput.setCustomValidity('');
+
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pages = pagesInput.value;
+
+  if (!title) {
+    titleInput.setCustomValidity('The title must be filled!');
+    if (!firstInvalidElement) firstInvalidElement = titleInput;
+  }
+
+  if (!author) {
+    authorInput.setCustomValidity('The author name must be filled!');
+    if (!firstInvalidElement) firstInvalidElement = authorInput;
+  }
+
+  if (!pages) {
+    pagesInput.setCustomValidity('The number of pages must be filled!');
+    if (!firstInvalidElement) firstInvalidElement = pagesInput;
+  } else if (Number(pages) < 1) {
+    pagesInput.setCustomValidity('Pages must be 1 or greater.');
+    if (!firstInvalidElement) firstInvalidElement = pagesInput;
+  }
+
+  if (firstInvalidElement) {
+    firstInvalidElement.reportValidity();
+    return false;
+  }
+
+  return true;
+}
+
+// Clear custom messages while typing
+[titleInput, authorInput, pagesInput].forEach((el) => el.addEventListener('input', () => el.setCustomValidity('')));
+
 newBookBtn.addEventListener('click', () => {
   clearForm();
   bookDialog.showModal();
@@ -212,6 +258,11 @@ bookDialog.addEventListener('click', (e) => {
 
 bookForm.addEventListener('submit', (e) => {
   e.preventDefault();
+
+  // Validate before proceeding
+  if (!validateFormFields()) {
+    return;
+  }
 
   const title = document.querySelector('#title').value;
   const author = document.querySelector('#author').value;
