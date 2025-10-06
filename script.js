@@ -1,7 +1,7 @@
 const library = [];
 
 class Book {
-  constructor(title, author, pages, readStatus = false) {
+  constructor(title, author, pages, readStatus = 'Not Read') {
     const id = crypto.randomUUID();
     this.id = id;
     this.title = title;
@@ -18,10 +18,6 @@ class Book {
       Status: ${this.readStatus}
       `;
   }
-
-  toggleReadStatus() {
-    this.readStatus = this.readStatus === "Read" ? "Not Read" : "Read";
-  }
 }
 
 function addBookToLibrary(title, author, pages, readStatus) {
@@ -35,47 +31,47 @@ function findBookById(id) {
 }
 
 function clearForm() {
-  document.querySelector("#title").value = "";
-  document.querySelector("#author").value = "";
-  document.querySelector("#pages").value = "";
-  document.querySelector("#read-status").checked = false;
+  document.querySelector('#title').value = '';
+  document.querySelector('#author').value = '';
+  document.querySelector('#pages').value = '';
+  document.querySelector('#read-status').checked = false;
 }
 
 function addCard(book) {
-  const cardSection = document.querySelector(".card-section");
+  const cardSection = document.querySelector('.card-section');
 
-  const emptyMessage = document.querySelector(".empty-library");
+  const emptyMessage = document.querySelector('.empty-library');
   if (emptyMessage) {
     emptyMessage.remove();
   }
 
-  const card = document.createElement("div");
-  card.classList.add("card");
-  card.setAttribute("data-uuid", book.id);
+  const card = document.createElement('div');
+  card.classList.add('card');
+  card.setAttribute('data-uuid', book.id);
 
-  const bookInfo = document.createElement("div");
-  bookInfo.classList.add("book-info");
+  const bookInfo = document.createElement('div');
+  bookInfo.classList.add('book-info');
 
-  const titleElement = document.createElement("h3");
+  const titleElement = document.createElement('h3');
   titleElement.innerHTML = `<i class="fas fa-book"></i> ${book.title}`;
 
-  const authorElement = document.createElement("p");
+  const authorElement = document.createElement('p');
   authorElement.innerHTML = `<i class="fas fa-user"></i> <strong>Author:</strong> ${book.author}`;
 
-  const pagesElement = document.createElement("p");
+  const pagesElement = document.createElement('p');
   pagesElement.innerHTML = `<i class="fas fa-file-alt"></i> <strong>Pages:</strong> ${book.pages}`;
 
-  const readStatusBtn = document.createElement("button");
-  readStatusBtn.classList.add("status-button");
+  const readStatusBtn = document.createElement('button');
+  readStatusBtn.classList.add('status-button');
   readStatusBtn.innerHTML =
-    book.readStatus === "Read"
+    book.readStatus === 'Read'
       ? `<i class="fas fa-check-circle"></i> ${book.readStatus}`
       : `<i class="fas fa-times-circle"></i> ${book.readStatus}`;
-  readStatusBtn.classList.add(book.readStatus === "Read" ? "read" : "not-read");
+  readStatusBtn.classList.add(book.readStatus === 'Read' ? 'read' : 'not-read');
 
-  const deleteBtn = document.createElement("button");
-  deleteBtn.setAttribute("type", "button");
-  deleteBtn.classList.add("delete-button");
+  const deleteBtn = document.createElement('button');
+  deleteBtn.setAttribute('type', 'button');
+  deleteBtn.classList.add('delete-button');
   deleteBtn.innerHTML = `<i class="fas fa-trash"></i> Delete`;
 
   bookInfo.appendChild(titleElement);
@@ -86,8 +82,8 @@ function addCard(book) {
   card.appendChild(deleteBtn);
   cardSection.appendChild(card);
 
-  deleteBtn.addEventListener("click", () => {
-    const bookId = card.getAttribute("data-uuid");
+  deleteBtn.addEventListener('click', () => {
+    const bookId = card.getAttribute('data-uuid');
     const bookIndex = findBookById(bookId);
 
     if (bookIndex !== -1) {
@@ -101,22 +97,27 @@ function addCard(book) {
     }
   });
 
-  readStatusBtn.addEventListener("click", () => {
-    const bookId = card.getAttribute("data-uuid");
+  readStatusBtn.addEventListener('click', () => {
+    const bookId = card.getAttribute('data-uuid');
     const bookIndex = findBookById(bookId);
-
+    console.log('Book ID from card:', bookId);
+    console.log('Library books:', library);
+    console.log('Found index:', bookIndex);
     if (bookIndex !== -1) {
-      const newStatus = library[bookIndex].toggleReadStatus();
+      const book = library[bookIndex];
 
-      library[bookIndex].readStatus = newStatus;
+      // Toggle status directly
+      book.readStatus = book.readStatus === 'Read' ? 'Not Read' : 'Read';
+      const newStatus = book.readStatus;
 
+      // Update button
       readStatusBtn.innerHTML =
-        newStatus === "Read"
+        newStatus === 'Read'
           ? `<i class="fas fa-check-circle"></i> ${newStatus}`
           : `<i class="fas fa-times-circle"></i> ${newStatus}`;
 
-      readStatusBtn.classList.remove("read", "not-read");
-      readStatusBtn.classList.add(newStatus === "Read" ? "read" : "not-read");
+      readStatusBtn.classList.remove('read', 'not-read');
+      readStatusBtn.classList.add(newStatus === 'Read' ? 'read' : 'not-read');
 
       saveToLocalStorage();
     }
@@ -124,8 +125,8 @@ function addCard(book) {
 }
 
 function displayLibrary() {
-  const cardSection = document.querySelector(".card-section");
-  cardSection.innerHTML = ""; // Clear existing cards
+  const cardSection = document.querySelector('.card-section');
+  cardSection.innerHTML = ''; // Clear existing cards
 
   if (library.length === 0) {
     showEmptyLibraryMessage();
@@ -138,9 +139,9 @@ function displayLibrary() {
 }
 
 function showEmptyLibraryMessage() {
-  const cardSection = document.querySelector(".card-section");
-  const emptyMessage = document.createElement("div");
-  emptyMessage.classList.add("empty-library");
+  const cardSection = document.querySelector('.card-section');
+  const emptyMessage = document.createElement('div');
+  emptyMessage.classList.add('empty-library');
 
   emptyMessage.innerHTML = `
     <i class="fas fa-book-open"></i>
@@ -152,25 +153,26 @@ function showEmptyLibraryMessage() {
 }
 
 function addSampleBooks() {
-  addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, "Not Read");
-  addBookToLibrary("To Kill a Mockingbird", "Harper Lee", 281, "Read");
+  addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 295, 'Not Read');
+  addBookToLibrary('To Kill a Mockingbird', 'Harper Lee', 281, 'Read');
   displayLibrary();
   saveToLocalStorage();
 }
 
 function saveToLocalStorage() {
-  localStorage.setItem("library", JSON.stringify(library));
+  localStorage.setItem('library', JSON.stringify(library));
 }
 
 function loadFromLocalStorage() {
-  const storedLibrary = localStorage.getItem("library");
+  const storedLibrary = localStorage.getItem('library');
   if (storedLibrary) {
     const parsedLibrary = JSON.parse(storedLibrary);
 
     library.length = 0;
 
     parsedLibrary.forEach((book) => {
-      const restoredBook = new Book(book.title, book.author, book.pages, book.readStatus);
+      const normalizedStatus = book.readStatus === 'Read' ? 'Read' : 'Not Read';
+      const restoredBook = new Book(book.title, book.author, book.pages, normalizedStatus);
       restoredBook.id = book.id;
       library.push(restoredBook);
     });
@@ -181,22 +183,22 @@ function loadFromLocalStorage() {
   }
 }
 
-const bookDialog = document.getElementById("bookDialog");
-const newBookBtn = document.getElementById("newBookBtn");
-const bookForm = document.getElementById("bookForm");
-const cancelBtn = document.getElementById("cancelBtn");
+const bookDialog = document.getElementById('bookDialog');
+const newBookBtn = document.getElementById('newBookBtn');
+const bookForm = document.getElementById('bookForm');
+const cancelBtn = document.getElementById('cancelBtn');
 
-newBookBtn.addEventListener("click", () => {
+newBookBtn.addEventListener('click', () => {
   clearForm();
   bookDialog.showModal();
 });
 
-cancelBtn.addEventListener("click", () => {
+cancelBtn.addEventListener('click', () => {
   bookDialog.close();
 });
 
 // Close dialog when clicking on backdrop (outside dialog)
-bookDialog.addEventListener("click", (e) => {
+bookDialog.addEventListener('click', (e) => {
   const dialogDimensions = bookDialog.getBoundingClientRect();
   if (
     e.clientX < dialogDimensions.left ||
@@ -208,13 +210,13 @@ bookDialog.addEventListener("click", (e) => {
   }
 });
 
-bookForm.addEventListener("submit", (e) => {
+bookForm.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  const title = document.querySelector("#title").value;
-  const author = document.querySelector("#author").value;
-  const pages = document.querySelector("#pages").value;
-  const readStatus = document.querySelector("#read-status").checked ? "Read" : "Not Read";
+  const title = document.querySelector('#title').value;
+  const author = document.querySelector('#author').value;
+  const pages = document.querySelector('#pages').value;
+  const readStatus = document.querySelector('#read-status').checked ? 'Read' : 'Not Read';
 
   const newBook = addBookToLibrary(title, author, pages, readStatus);
   addCard(newBook);
@@ -223,7 +225,7 @@ bookForm.addEventListener("submit", (e) => {
 });
 
 // Initialize library from local storage when page loads
-window.addEventListener("DOMContentLoaded", loadFromLocalStorage);
+window.addEventListener('DOMContentLoaded', loadFromLocalStorage);
 
 // Uncomment to add sample books on first load
 // If you want to add sample books only if the library is empty:
